@@ -1,0 +1,9 @@
+node_modules/
+.output/
+.tanstack/
+.env*
+!.env.example
+.neon
+.DS_Store
+*.log
+.vercel
