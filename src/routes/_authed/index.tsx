@@ -47,6 +47,7 @@ function TodosPage() {
         .orderBy(({ todo }) => todo.id, "desc"),
   });
   const [notice, setNotice] = useState<Notice | null>(null);
+  const left = todos.filter((todo) => !todo.completed).length;
 
   // Changes apply optimistically. If one fails, TanStack DB rolls it back and
   // the reason shows here.
@@ -95,11 +96,20 @@ function TodosPage() {
               Your todos
             </h1>
           </div>
-          <output
-            className={`mb-4.5 text-[13px] ${isReady ? "text-emerald-700 dark:text-emerald-400" : "text-zinc-500 dark:text-zinc-400"}`}
-          >
-            {isReady ? "live" : "connecting"}
-          </output>
+          <div className="mb-4.5 flex items-baseline gap-3 text-[13px]">
+            <output className="text-zinc-600 dark:text-zinc-400">
+              {left} left
+            </output>
+            <output
+              className={
+                isReady
+                  ? "text-emerald-700 dark:text-emerald-400"
+                  : "text-zinc-500 dark:text-zinc-400"
+              }
+            >
+              {isReady ? "live" : "connecting"}
+            </output>
+          </div>
         </header>
 
         <p className="mb-7 max-w-xl leading-relaxed text-zinc-600 dark:text-zinc-400">
