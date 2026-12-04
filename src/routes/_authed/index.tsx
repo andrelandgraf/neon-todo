@@ -47,6 +47,7 @@ function TodosPage() {
         .orderBy(({ todo }) => todo.id, "desc"),
   });
   const [notice, setNotice] = useState<Notice | null>(null);
+  const completed = todos.filter((todo) => todo.completed);
 
   // Changes apply optimistically. If one fails, TanStack DB rolls it back and
   // the reason shows here.
@@ -180,6 +181,24 @@ function TodosPage() {
             </li>
           ))}
         </ul>
+
+        {completed.length > 0 ? (
+          <div className="flex justify-end">
+            <button
+              className="cursor-pointer rounded-xl border border-emerald-950/20 bg-transparent px-3.5 py-2 text-sm font-medium text-zinc-600 hover:border-red-600 hover:text-red-600 disabled:cursor-default disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-red-400 dark:hover:text-red-400"
+              // Like each row's Delete, off until every completed row's last
+              // change is confirmed.
+              disabled={completed.some((todo) => todo.$hasPendingWrites)}
+              // One transaction, so one deleteTodos call and one SQL statement.
+              onClick={() =>
+                track(collection.delete(completed.map((todo) => todo.id)))
+              }
+              type="button"
+            >
+              Clear completed
+            </button>
+          </div>
+        ) : null}
       </div>
     </main>
   );
