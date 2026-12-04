@@ -48,7 +48,7 @@ function TodosPage() {
   });
   const [notice, setNotice] = useState<Notice | null>(null);
   const done = todos
-    .map((todo) => (todo.completed ? 1 : 0))
+    .map((todo): number => (todo.completed ? 1 : 0))
     .reduce((sum, count) => sum + count);
 
   // Changes apply optimistically. If one fails, TanStack DB rolls it back and
