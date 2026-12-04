@@ -47,6 +47,9 @@ function TodosPage() {
         .orderBy(({ todo }) => todo.id, "desc"),
   });
   const [notice, setNotice] = useState<Notice | null>(null);
+  const done = todos
+    .map((todo) => (todo.completed ? 1 : 0))
+    .reduce((sum, count) => sum + count);
 
   // Changes apply optimistically. If one fails, TanStack DB rolls it back and
   // the reason shows here.
@@ -98,7 +101,7 @@ function TodosPage() {
           <output
             className={`mb-4.5 text-[13px] ${isReady ? "text-emerald-700 dark:text-emerald-400" : "text-zinc-500 dark:text-zinc-400"}`}
           >
-            {isReady ? "live" : "connecting"}
+            {isReady ? "live" : "connecting"} · {done} of {todos.length} done
           </output>
         </header>
 
