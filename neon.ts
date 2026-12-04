@@ -5,7 +5,10 @@ export default defineConfig({
   auth: true,
   preview: {
     realtime: {
-      allowedOrigins: ["http://localhost:3000"],
+      allowedOrigins: [
+        "http://localhost:3000",
+        "https://neon-todo-six.vercel.app",
+      ],
     },
   },
 });
