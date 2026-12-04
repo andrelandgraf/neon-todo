@@ -24,6 +24,8 @@ export const todoUpdatesInput = z.object({
     .max(100),
 });
 
+// Deletes allow a bigger batch, so "Clear completed" removes every completed
+// todo in one transaction.
 export const todoIdsInput = z.object({
-  batch: z.array(z.uuid()).min(1).max(100),
+  batch: z.array(z.uuid()).min(1).max(1000),
 });
